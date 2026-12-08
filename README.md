@@ -11,7 +11,9 @@ DevHub is a unified full-stack workspace that hosts multiple productivity mini-a
 - **Auth & User Service (`Node.js` + `Express` + `MongoDB`):** Signup, login, JWT + `httpOnly` cookie authentication.
 - **Tasks & Apps Service (`Spring Boot` / `Node.js` + `PostgreSQL`):** Core CRUD for tasks and notes; publishes domain events (`task.created`, `task.completed`).
 - **Event-Driven Notification Worker (`Node.js` + `Redis Pub/Sub` + `Socket.io`):** Subscribes to `task.*` events asynchronously and pushes real-time updates to connected clients.
-- **Infrastructure (`Docker Compose`):** Spins up all services, databases, and Redis with a single command.
+- **Infrastructure (`Nginx` + `Docker Compose`):** Nginx serves the SPA static build and reverse-proxies API/WebSocket traffic; Docker Compose spins up all services, databases, and Redis with a single command.
+
+**Live Demo (AWS EC2):** `http://<EC2-PUBLIC-IP>/` *(updating soon)*
 
 ---
 
@@ -20,7 +22,7 @@ DevHub is a unified full-stack workspace that hosts multiple productivity mini-a
 - **Frontend:** React, Next.js, TypeScript, Tailwind CSS
 - **Backend:** Node.js, Express, Java, Spring Boot
 - **Databases & Messaging:** PostgreSQL, MongoDB, Redis (Pub/Sub & Caching), Socket.io
-- **DevOps:** Docker, Docker Compose, Git
+- **DevOps & Proxy:** Docker, Docker Compose, Nginx (SPA static serving & reverse proxy), AWS EC2, Git
 
 ---
 
